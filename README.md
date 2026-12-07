@@ -24,7 +24,7 @@
 
 ![대화 화면](assets/ui-chat.png)
 
-*답변마다 근거 문서(출처 칩)를 함께 표시하고, 문서에서 근거를 찾지 못하면 지어내지 않고 그렇게 답합니다. 👍/👎 피드백은 Firestore 에 기록됩니다.*
+*답변마다 근거 문서(출처 칩)를 함께 표시하고, 문서에서 근거를 찾지 못하면 지어내지 않고 근거가 없다고 답하도록 했습니다. 👍/👎 피드백은 Firestore 에 기록됩니다.*
 
 ![첫 화면](assets/ui-home.png)
 
@@ -48,9 +48,9 @@
 |---|---|
 | 접근 제어 | Cloud Run 앞단에 **IAP**(Identity-Aware Proxy) — 허용된 계정만 접근. 앱은 `X-Goog-IAP-JWT-Assertion` 의 서명·audience 를 검증한 뒤 이메일을 사용 (`app/utils/auth_utils.py`) |
 | 비밀 관리 | API 키·자격증명은 **Secret Manager**로 분리, 코드·이미지에 미포함 (`--set-secrets` 환경변수 주입, ADR 0013) |
-| 인증 | Google OAuth 2.0 — 관리자 권한 없이 개인 인증 방식 |
+| 인증 | Google OAuth 2.0 — 관리자 권한이 필요 없는 개인 인증 방식 |
 | 비용 통제 | GCP 프로젝트 분리 + 예산 알림 가드레일, API Rate Limit (사용량 미터링은 로그 1줄) |
-| 안정성 | 에러 핸들링·장애 알림 체계 구축 중 (진행 중) |
+| 안정성 | 에러 핸들링·장애 알림 체계 구축 중 |
 
 ## 기술 스택
 
@@ -105,7 +105,7 @@ uvicorn app.main:app --reload --port 8000
 - [x] 화이트라벨 UI + 사용자 피드백 수집
 - [x] Docker 패키징 + Secret Manager (ADR 0011·0013)
 - [x] Cloud Run 배포 + IAP (ADR 0012)
-- [x] IAP JWT 검증 적용 (이번 커밋)
+- [x] IAP JWT 검증 적용
 - [ ] 에러 핸들링 + 장애 알림 **(진행 중)**
 - [ ] 골든셋 기반 RAG 품질 평가 — 20문항 초안 작성([docs/eval](docs/eval)), 측정 스크립트·수치는 미착수
 - [ ] BigQuery 분석 파이프라인 + 자동 리포트
