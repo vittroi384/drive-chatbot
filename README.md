@@ -8,7 +8,7 @@
 ![ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)
 ![mypy](https://img.shields.io/badge/types-mypy-2A6DB2)
 
-사내 Google Drive / GCS 문서를 검색해, **문서 근거에 한정해 답변하는** RAG 챗봇입니다.
+사내 GCS 문서를 검색해(Drive 파일명 검색은 로컬 한정), **문서 근거에 한정해 답변하도록 한** RAG 챗봇입니다.
 "그럴듯한 답"이 아니라 "근거 있는 답"을 목표로, 검색→재정렬→생성→검증 4단계 파이프라인으로 설계했습니다.
 
 > **상태**: 회사 GCP Cloud Run으로 이전 완료, 운영 중
@@ -60,7 +60,7 @@
 | 검색 | Vertex AI Search + Drive 파일명 검색 (추상화) | 백엔드 교체를 설정 한 줄로 (`SEARCH_MODE`) |
 | 생성 | Gemini (`gemini-2.5-flash`, `app/config.py` 기본값) | 비용/지연 균형. 모델은 설정값 한 곳(`GEMINI_MODEL`)에서 교체 |
 | 인증 | Google OAuth 2.0 + IAP | 개인 인증 + 배포 환경 접근 제어 |
-| DB | Firestore(실시간) + BigQuery(분석) | 대화 저장 / 분석 워크로드 분리 |
+| DB | Firestore(실시간) + BigQuery(분석, 예정) | 대화 저장 / 분석 워크로드 분리 |
 | 배포 | Docker + Cloud Run + Secret Manager | 서버리스, 사용량 기반, 비밀 분리 |
 
 ## 설계 결정 (ADR)
@@ -68,7 +68,7 @@
 주요 아키텍처 결정은 [docs/adr/](docs/adr/README.md)에 문서화했습니다. 대표 예:
 
 - 하이브리드 데이터소스 구성 (0005) — 공용 검색과 개인 문서 검색을 분리한 이유
-- 청킹·임베딩 전략 (0003·0004) — 문서 분할 단위와 검색 품질의 트레이드오프
+- 청킹·임베딩 전략 (0003·0004) — 문서 분할 단위와 검색 품질의 트레이드오프 (Provisional, 골든셋 평가 후 확정)
 - RAG 파이프라인 (0007) — 재정렬·근거 검증을 별도 호출로 둔 이유와 비용
 - 배포 구성 (0011·0012·0013) — slim 이미지·allowlist COPY, Cloud Run direct IAP + Workload Identity, `--set-secrets` 주입
 
